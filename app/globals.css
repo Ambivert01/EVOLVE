@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+/*
+  Design direction: "Software MRI" as an actual diagnostic-imaging
+  interface, not a generic SaaS dashboard. Dark scan-monitor surface,
+  one signature teal "scan" accent, amber/red reserved strictly for
+  severity so they stay meaningful, monospace for anything that is a
+  measurement (scores, diffs, code) vs. a humanist sans for anything
+  that is prose.
+*/
+@theme {
+  --color-void: #0a0d12;
+  --color-panel: #12161f;
+  --color-panel-2: #191f2b;
+  --color-line: #242b38;
+  --color-scan: #4fe0c5;
+  --color-scan-dim: #2a8a78;
+  --color-ink: #eaf0f6;
+  --color-mute: #8a93a6;
+  --color-warn: #f5a623;
+  --color-critical: #ff5c5c;
+  --color-good: #6ee7b7;
+
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-void);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: var(--color-scan);
+  color: var(--color-void);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-scan);
+  outline-offset: 2px;
+}
+
+/* thin, dark scrollbar so the dashboard doesn't get a stock light one */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--color-line);
+  border-radius: 4px;
+}
+
+@keyframes scan-sweep {
+  0% {
+    transform: translateX(-10%);
+  }
+  100% {
+    transform: translateX(110%);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-scan) 45%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 10px color-mix(in oklab, var(--color-scan) 0%, transparent);
+  }
+}
+
+.animate-scan-sweep {
+  animation: scan-sweep 2.4s ease-in-out infinite;
+}
+.animate-pulse-ring {
+  animation: pulse-ring 1.6s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-scan-sweep,
+  .animate-pulse-ring {
+    animation: none;
+  }
+}

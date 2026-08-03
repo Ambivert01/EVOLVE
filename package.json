@@ -1,0 +1,35 @@
+{
+  "name": "evolve",
+  "private": true,
+  "version": "1.0.0",
+  "description": "EVOLVE — Autonomous Software Evolution Platform. Scans a GitHub repo, runs a Software MRI, and uses AI agents to plan + generate a fix with GPT-5.3-Codex.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "test:mri": "tsx scripts/test-mri.ts"
+  },
+  "dependencies": {
+    "next": "16.2.12",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "next-auth": "5.0.0-beta.32",
+    "@octokit/rest": "22.0.1",
+    "openai": "7.3.0",
+    "recharts": "3.10.1"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "tailwindcss": "4.3.3",
+    "@tailwindcss/postcss": "4.3.3",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "tsx": "^4"
+  }
+}
